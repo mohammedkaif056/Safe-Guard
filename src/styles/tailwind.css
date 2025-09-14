@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors */
+    --color-primary: #1E40AF; /* blue-800 */
+    --color-primary-foreground: #FFFFFF; /* white */
+    
+    /* Secondary Colors */
+    --color-secondary: #059669; /* emerald-600 */
+    --color-secondary-foreground: #FFFFFF; /* white */
+    
+    /* Accent Colors */
+    --color-accent: #EA580C; /* orange-600 */
+    --color-accent-foreground: #FFFFFF; /* white */
+    
+    /* Background Colors */
+    --color-background: #FAFBFC; /* gray-50 */
+    --color-foreground: #1F2937; /* gray-800 */
+    
+    /* Surface Colors */
+    --color-card: #F1F5F9; /* slate-100 */
+    --color-card-foreground: #1F2937; /* gray-800 */
+    
+    /* Popover Colors */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #1F2937; /* gray-800 */
+    
+    /* Muted Colors */
+    --color-muted: #F1F5F9; /* slate-100 */
+    --color-muted-foreground: #6B7280; /* gray-500 */
+    
+    /* Border and Input */
+    --color-border: #E5E7EB; /* gray-200 */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #1E40AF; /* blue-800 */
+    
+    /* State Colors */
+    --color-success: #10B981; /* emerald-500 */
+    --color-success-foreground: #FFFFFF; /* white */
+    
+    --color-warning: #F59E0B; /* amber-500 */
+    --color-warning-foreground: #FFFFFF; /* white */
+    
+    --color-error: #EF4444; /* red-500 */
+    --color-error-foreground: #FFFFFF; /* white */
+    
+    --color-destructive: #EF4444; /* red-500 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Innovation Color */
+    --color-innovation: #6366F1; /* indigo-500 */
+    --color-innovation-foreground: #FFFFFF; /* white */
+    
+    /* Trust Builder */
+    --color-trust: #6366F1; /* indigo-500 */
+    --color-trust-foreground: #FFFFFF; /* white */
+    
+    /* Action Colors */
+    --color-action: #DC2626; /* red-600 */
+    --color-action-foreground: #FFFFFF; /* white */
+    
+    /* Radius */
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Breathing Animation for Safety Boundaries */
+  @keyframes breathe {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 20px rgba(5, 150, 105, 0.3);
+    }
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(5, 150, 105, 0.6);
+    }
+  }
+  
+  .breathe {
+    animation: breathe 3s ease-in-out infinite;
+  }
+  
+  /* Pulse Animation for CTAs */
+  @keyframes pulse-subtle {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(30, 64, 175, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(30, 64, 175, 0);
+    }
+  }
+  
+  .pulse-subtle {
+    animation: pulse-subtle 2s infinite;
+  }
+  
+  /* Floating Data Particles */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  /* Morphing Icon Transitions */
+  .morph-icon {
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Intelligent Color Temperature Shifts */
+  .color-shift {
+    transition: filter 0.5s ease-in-out;
+  }
+  
+  /* Layered Transparency Architecture */
+  .glass-effect {
+    backdrop-filter: blur(8px) saturate(1.2);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Micro-interaction Feedback */
+  .touch-feedback {
+    transition: all 0.15s ease-out;
+  }
+  
+  .touch-feedback:active {
+    transform: scale(0.95);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Success Animation */
+  @keyframes success-flash {
+    0% {
+      transform: scale(1);
+      background-color: transparent;
+    }
+    50% {
+      transform: scale(1.02);
+      background-color: rgba(16, 185, 129, 0.1);
+    }
+    100% {
+      transform: scale(1);
+      background-color: transparent;
+    }
+  }
+  
+  .success-flash {
+    animation: success-flash 0.6s ease-out;
+  }
+}
+
+@layer utilities {
+  /* Custom Shadow Utilities */
+  .shadow-government {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-elevated {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-modal {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Grid System */
+  .grid-8 {
+    display: grid;
+    gap: 0.5rem; /* 8px */
+  }
+  
+  .grid-24 {
+    display: grid;
+    gap: 1.5rem; /* 24px */
+  }
+  
+  /* Typography Utilities */
+  .text-authority {
+    font-weight: 700;
+    color: var(--color-foreground);
+  }
+  
+  .text-value-prop {
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  
+  .text-cta {
+    font-weight: 600;
+    color: var(--color-primary-foreground);
+  }
+  
+  /* Responsive Text Sizes */
+  .text-hero {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  
+  .text-section {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  
+  /* Interactive States */
+  .interactive-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .interactive-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Brand Spacing */
+  .spacing-brand {
+    padding: 1.5rem; /* 24px base rhythm */
+  }
+  
+  .spacing-section {
+    padding: 3rem 0; /* 48px vertical sections */
+  }
+  
+  /* Mobile Optimization */
+  .thumb-zone {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Video Responsive Utilities */
+  .video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .video-container video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+  }
+  
+  /* Mobile Video Optimization */
+  @media (max-width: 768px) {
+    .video-container video {
+      min-width: 120%;
+      min-height: 120%;
+    }
+  }
+  
+  /* Performance Optimizations */
+  .will-change-transform {
+    will-change: transform;
+  }
+  
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+  
+  /* Accessibility Enhancements */
+  .focus-government {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  
+  /* Performance Optimizations */
+  .will-change-transform {
+    will-change: transform;
+  }
+  
+  .gpu-accelerated {
+    transform: translateZ(0);
+  }
+}

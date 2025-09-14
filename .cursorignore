@@ -1,0 +1,31 @@
+# Add directories or file patterns to ignore during indexing (e.g. foo/ or *.csv)
+# Ignore environment files with secrets
+
+# Ignore dependencies
+node_modules/
+vendor/
+dist/
+build/
+.out/
+.next/
+.target/
+
+# Ignore version control and IDE files
+.DS_Store
+.idea/
+
+# Ignore build artifacts
+*.log
+*.cache
+*.tmp
+*.lock
+
+# Ignore test coverage and debug files
+coverage/
+*.test.js
+*.spec.js
+*.map
+
+# Ignore large asset folders
+public/
+assets/
